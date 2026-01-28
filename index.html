@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Periodic Table</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">🧪 Interactive Periodic Table</h1>
+            <div class="controls">
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search elements..." class="search-input">
+                    <button id="clearSearch" class="clear-btn" style="display: none;">✕</button>
+                </div>
+                
+                <!-- Toggle Controls -->
+                <div class="toggles">
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <span class="toggle-text">Dark Mode</span>
+                            <input type="checkbox" id="darkModeToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <span class="toggle-text">Fun Facts</span>
+                            <input type="checkbox" id="funFactsToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Element Type Legend -->
+        <div class="legend">
+            <h3 class="legend-title">Element Categories</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color category-metal"></div>
+                    <span>Metals</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color category-nonmetal"></div>
+                    <span>Non-metals</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color category-metalloid"></div>
+                    <span>Metalloids</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color category-noble-gas"></div>
+                    <span>Noble Gases</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color category-halogen"></div>
+                    <span>Halogens</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color category-alkali-metal"></div>
+                    <span>Alkali Metals</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color category-alkaline-earth-metal"></div>
+                    <span>Alkaline Earth</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color category-transition-metal"></div>
+                    <span>Transition Metals</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color category-post-transition-metal"></div>
+                    <span>Post-transition</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color category-lanthanide"></div>
+                    <span>Lanthanides</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color category-actinide"></div>
+                    <span>Actinides</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="filters">
+            <h3 class="filters-title">Filter by Category</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="alkali metal">Alkali Metals</button>
+                <button class="filter-btn" data-category="alkaline earth metal">Alkaline Earth</button>
+                <button class="filter-btn" data-category="transition metal">Transition Metals</button>
+                <button class="filter-btn" data-category="post-transition metal">Post-transition</button>
+                <button class="filter-btn" data-category="metalloid">Metalloids</button>
+                <button class="filter-btn" data-category="nonmetal">Non-metals</button>
+                <button class="filter-btn" data-category="halogen">Halogens</button>
+                <button class="filter-btn" data-category="noble gas">Noble Gases</button>
+                <button class="filter-btn" data-category="lanthanide">Lanthanides</button>
+                <button class="filter-btn" data-category="actinide">Actinides</button>
+            </div>
+        </div>
+
+        <!-- Periodic Table Container -->
+        <div class="periodic-table-container">
+            <div id="periodicTable" class="periodic-table">
+                <!-- Elements will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- Loading Animation -->
+        <div id="loadingAnimation" class="loading-animation">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+
+        <!-- Element Modal -->
+        <div id="elementModal" class="modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose">✕</button>
+                <div class="modal-header">
+                    <div class="modal-emoji" id="modalEmoji"></div>
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-info">
+                        <div class="info-item">
+                            <span class="info-label">Atomic Number:</span>
+                            <span class="info-value" id="modalAtomicNumber"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Category:</span>
+                            <span class="info-value" id="modalCategory"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Atomic Mass:</span>
+                            <span class="info-value" id="modalAtomicMass"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Period:</span>
+                            <span class="info-value" id="modalPeriod"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Group:</span>
+                            <span class="info-value" id="modalGroup"></span>
+                        </div>
+                    </div>
+                    <div class="modal-section">
+                        <h3 class="section-title">Uses</h3>
+                        <p class="section-text" id="modalUses"></p>
+                    </div>
+                    <div class="modal-section">
+                        <h3 class="section-title">Fun Facts</h3>
+                        <p class="section-text" id="modalFunFacts"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
